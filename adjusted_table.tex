@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering
+\caption{Comprehensive Performance Summary of Multi-modal Fashion Recommendation Approaches}
+\label{tab:comprehensive_results}
+\renewcommand{\arraystretch}{1.3} % Increase vertical spacing between rows
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+\textbf{Task} & \textbf{Approach} & \textbf{AUC} & \textbf{Acc. (\%)} & \textbf{Improv.} & \textbf{Key Impact} \\
+\midrule
+\multirow{3}{*}{\textbf{Fusion}} 
+    & Concatenation & -- & $\sim$50.0\% & Baseline & \multirow{3}{*}{\parbox{3cm}{Transformer fusion best integrates biometric features}} \\
+    & Attention/Gated & -- & $\sim$50.8\% & +0.8\% & \\
+    & Transformer & -- & $\sim$51.0\% & +1.0\% & \\
+\addlinespace[1ex]
+\multirow{3}{*}{\textbf{\makecell[l]{Compatibility\\Prediction}}} 
+    & Visual Only & -- & 48.7\% & Baseline & \multirow{3}{*}{\parbox{3cm}{Biometrics enhance personalization context}} \\
+    & +Text & -- & 49.7\% & +1.0\% & \\
+    & +Biometric & 0.973 & 51.8\% & +3.1\% & \\
+\addlinespace[1ex]
+\multirow{3}{*}{\textbf{\makecell[l]{Complementary\\Item Retrieval}}} 
+    & Visual Only & -- & 24.0\% & Baseline & \multirow{3}{*}{\parbox{3cm}{Biometrics key for specific item recommendations}} \\
+    & +Text & -- & 24.0\% & +0.0\% & \\
+    & +Biometric & 0.708 & 25.0\% & +4.2\% & \\
+\addlinespace[1ex]
+\multirow{5}{*}{\textbf{\makecell[l]{Model\\Comparison\\(AUC)}}} 
+    & FBP-Transformer & 0.973 & 70.8\% & -- & \multirow{5}{*}{\parbox{3cm}{SOTA performance across all metrics}} \\
+    & OutfitTransformer & 0.930 & 67.1\% & -4.3\%/-3.7\% & \\
+    & CSA-Net & 0.910 & 63.7\% & -6.3\%/-7.1\% & \\
+    & SCE-Net & 0.910 & 59.1\% & -6.3\%/-11.7\% & \\
+    & Type-Aware & 0.860 & 57.8\% & -11.3\%/-13.0\% & \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

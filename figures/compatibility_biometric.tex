@@ -1,0 +1,30 @@
+\begin{tikzpicture}[node distance=1.5cm]
+    % Input features
+    \node[draw, rectangle] (visual) at (0,1) {Visual Features};
+    \node[draw, rectangle] (text) at (0,-0.5) {Text Features};
+    \node[draw, rectangle] (body) at (0,-2) {Body Features};
+    \node[draw, rectangle] (face) at (0,-3.5) {Face Features};
+    
+    % Feature Processing
+    \node[draw, rectangle, minimum width=2cm] (vproc) at (3,1) {Visual Encoder};
+    \node[draw, rectangle, minimum width=2cm] (tproc) at (3,-0.5) {Text Encoder};
+    \node[draw, rectangle, minimum width=2cm] (bproc) at (3,-2) {Body Encoder};
+    \node[draw, rectangle, minimum width=2cm] (fproc) at (3,-3.5) {Face Encoder};
+    
+    % Cross-Attention
+    \node[draw, rectangle, minimum width=2cm, minimum height=3cm] (cross) at (6,-1.25) {Cross-Modal\\Attention};
+    
+    % Compatibility Head
+    \node[draw, rectangle] (output) at (9,-1.25) {Compatibility Score};
+    
+    % Connections
+    \draw[->, thick] (visual) -- (vproc);
+    \draw[->, thick] (text) -- (tproc);
+    \draw[->, thick] (body) -- (bproc);
+    \draw[->, thick] (face) -- (fproc);
+    \draw[->, thick] (vproc) -- (cross);
+    \draw[->, thick] (tproc) -- (cross);
+    \draw[->, thick] (bproc) -- (cross);
+    \draw[->, thick] (fproc) -- (cross);
+    \draw[->, thick] (cross) -- (output);
+\end{tikzpicture}

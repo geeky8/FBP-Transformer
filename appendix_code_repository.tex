@@ -1,0 +1,71 @@
+\chapter*{Appendix A}
+
+% here is how we close the chapter
+\addcontentsline{toc}{chapter}{Appendix A: Code Repository}
+
+\chaptermark{Appendix}
+\markboth{Appendix}{Appendix}
+
+\section*{Code Repository}
+
+The complete implementation of the FBP-Transformer described in this thesis is available in a public GitHub repository. The repository contains all the source code, configuration files, and documentation necessary to reproduce the experiments and results presented in this work.
+
+\subsection*{Repository Structure}
+
+The repository is organized into the following main directories:
+
+\begin{itemize}
+    \item \textbf{/models}: Implementation of the FBP-Transformer architecture, including the various fusion strategies (concatenation, gated, adaptive, and transformer-based).
+    
+    \item \textbf{/data}: Scripts for data preprocessing, including the integration of biometric features with fashion item data.
+    
+    \item \textbf{/training}: Training scripts and configuration files for different experimental setups.
+    
+    \item \textbf{/evaluation}: Evaluation scripts for compatibility prediction and complementary item retrieval tasks.
+    
+    \item \textbf{/visualization}: Code for generating visualizations of model performance and attention mechanisms.
+    
+    \item \textbf{/utils}: Utility functions and helper modules.
+\end{itemize}
+
+\subsection*{Accessing the Repository}
+
+The code repository can be accessed at:
+
+\begin{center}
+\url{https://github.com/username/FBP-Transformer}
+\end{center}
+
+\subsection*{Requirements and Setup}
+
+The implementation requires Python 3.8+ and PyTorch 1.9+. Detailed requirements and setup instructions are provided in the README.md file in the repository. The main dependencies include:
+
+\begin{itemize}
+    \item PyTorch
+    \item Transformers
+    \item NumPy
+    \item Pandas
+    \item Scikit-learn
+    \item Matplotlib
+\end{itemize}
+
+\subsection*{Reproduction of Experiments}
+
+To facilitate the reproduction of our experimental results, we provide detailed configuration files and step-by-step instructions in the repository. The README.md file includes specific commands for:
+
+\begin{itemize}
+    \item Data preprocessing and feature extraction
+    \item Model training for different fusion strategies
+    \item Evaluation on compatibility prediction tasks
+    \item Evaluation on complementary item retrieval tasks
+    \item Attention mechanism analysis
+    \item Generation of performance visualizations
+\end{itemize}
+
+\subsection*{License}
+
+The codebase is released under the MIT License, allowing for both academic and commercial use with proper attribution.
+
+\subsection*{Contact}
+
+For questions regarding the implementation or to report issues with the codebase, please open an issue in the GitHub repository or contact the authors directly.

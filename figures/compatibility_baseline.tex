@@ -1,0 +1,22 @@
+\begin{tikzpicture}[node distance=1.5cm]
+    % Input features
+    \node[draw, rectangle] (visual) at (0,0) {Visual Features};
+    \node[draw, rectangle] (text) at (0,-2) {Text Features};
+    
+    % Feature Processing
+    \node[draw, rectangle, minimum width=2cm] (vproc) at (3,0) {Visual Encoder};
+    \node[draw, rectangle, minimum width=2cm] (tproc) at (3,-2) {Text Encoder};
+    
+    % Fusion
+    \node[draw, rectangle, minimum width=2cm] (fusion) at (6,-1) {Feature Fusion};
+    
+    % Compatibility Head
+    \node[draw, rectangle] (output) at (9,-1) {Compatibility Score};
+    
+    % Connections
+    \draw[->, thick] (visual) -- (vproc);
+    \draw[->, thick] (text) -- (tproc);
+    \draw[->, thick] (vproc) -- (fusion);
+    \draw[->, thick] (tproc) -- (fusion);
+    \draw[->, thick] (fusion) -- (output);
+\end{tikzpicture}

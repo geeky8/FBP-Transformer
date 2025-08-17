@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{Comparison of Fashion Recommendation Models: Features and Performance Metrics}
+\label{tab:model_comparison}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{Visual} & \textbf{Text} & \textbf{Biometric} & \textbf{Compatibility} & \textbf{Retrieval} \\
+& \textbf{Features} & \textbf{Features} & \textbf{Features} & \textbf{(AUC)} & \textbf{(Accuracy)} \\
+\midrule
+FBP-Transformer & \checkmark & \checkmark & \checkmark & \textbf{0.973} & \textbf{0.708} \\
+OutfitTransformer & \checkmark & \checkmark & $\times$ & 0.930 & 0.671 \\
+CSA-Net & \checkmark & \checkmark & $\times$ & 0.910 & 0.637 \\
+SCE-Net & \checkmark & \checkmark & $\times$ & 0.910 & 0.591 \\
+Type-Aware & \checkmark & $\times$ & $\times$ & 0.860 & 0.578 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\begin{tabular}{lp{12cm}}
+\textbf{Model} & \textbf{Description} \\
+\midrule
+FBP-Transformer & Our proposed model that integrates Face, Body, and Product features using transformer architecture with cross-attention mechanisms for personalized recommendations. \\
+OutfitTransformer & Transformer-based model that utilizes self-attention for modeling outfit compatibility without biometric personalization. \\
+CSA-Net & Context Self-Attention Network using pairwise compatibility with attention mechanisms. \\
+SCE-Net & Sequential Context Embedding Network that models outfit compatibility through sequential information. \\
+Type-Aware & Early deep learning approach focusing on category-aware compatibility using visual features only. \\
+\bottomrule
+\end{tabular}
+\end{table}

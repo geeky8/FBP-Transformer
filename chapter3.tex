@@ -1,0 +1,320 @@
+% this file is called up by thesis.tex
+% content in this file will be fed into the main document
+
+\chapter{Proposed Approach} % top level followed by section, subsection
+
+\ifpdf
+    \graphicspath{{3_chapter3/figures/PNG/}{3_chapter3/figures/PDF/}{3_chapter3/figures/}}
+\else
+    \graphicspath{{3_chapter3/figures/EPS/}{3_chapter3/figures/}}
+\fi
+
+% ----------------------- contents from here ------------------------
+
+
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.98\linewidth]{4_chapter4/results/fbp_transformer_overview.png}
+    \caption{All-inclusive overview of the FBP-Transformer pipeline: dataset input, feature extraction (body, face, item, text), normalization, fusion strategies, prediction heads, and outputs.}
+    \label{fig:fbp_transformer_overview}
+\end{figure}
+
+\section*{Overview}
+The FBP-Transformer architecture for personalized fashion-outfit recommendations is designed as a comprehensive, multi-modal pipeline. It consists of: (i) careful curation and processing of the DeepFashion dataset, (ii) extraction and normalization of body, face, item, and text features, (iii) implementation and comparison of several fusion strategies, and (iv) two core tasks: outfit compatibility prediction and complementary item retrieval. Each step is explicitly described below, with all technical terms and equations explained for clarity.
+
+\section{Why Dataset Filtration and Characterization?}
+The original DeepFashion dataset~\cite{liu2016deepfashion} is large and diverse, but contains many images that are not suitable for multi-modal analysis (e.g., occluded, non-frontal, or missing descriptions). Filtration is required to ensure that only high-quality, relevant samples are used, enabling robust extraction of body, face, and contextual features. This step is essential for building a truly multi-modal and personalized recommendation system.
+
+\section{Dataset Characterization}
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Attribute} & \textbf{Description} \\
+\midrule
+Total images (original) & Over eight hundred thousand (800,000+) \\
+Images after filtering & \textit{[Insert final number here, e.g., twelve thousand (12,000)]} \\
+Unique outfits & \textit{[Insert number]} \\
+Categories & Tops, bottoms, dresses, outerwear, accessories, etc. \\
+Attributes & Color, pattern, sleeve length, neckline, etc. \\
+Pose & Frontal, full-body, standing \\
+Face visibility & Yes/No (frontal face required) \\
+Text descriptions & Cleaned, non-empty, paired with each image \\
+Body/face features & Extracted using pose estimation and face mesh \\
+\bottomrule
+\end{tabularx}
+\caption{Characterization of the processed DeepFashion dataset for multi-modal analysis.}
+\label{tab:dataset_characterization}
+\end{table}
+
+\section{Dataset Processing Steps}
+\textbf{The dataset was refined using the following steps:}
+\begin{itemize}
+    \item Filtered to retain only images depicting people actually wearing outfits (removing product-only or occluded images).
+    \item Selected only images with a frontal pose, ensuring the full body, face, and all clothing items are visible.
+    \item Removed samples with missing or empty text descriptions.
+    \item Paired each retained image with its cleaned, structured textual description.
+    \item Extracted body and face features using pose estimation and face mesh techniques.
+    \item Saved the resulting curated dataset for robust multi-modal feature extraction and personalized recommendation.
+\end{itemize}
+
+\textbf{Results of Filtering:}
+The original dataset contained over eight hundred thousand (800,000+) images. After applying the above filtering steps, \textit{[insert final number]} high-quality, multi-modal samples remained. This rigorous curation ensures that every image in the final dataset is suitable for extracting body, face, item, and text features.
+
+\section{Why Multimodal?}
+The term ``multimodal'' refers to the integration of multiple types of features---body, face, item, and text---for each outfit. Single-modality models (e.g., visual-only) miss important cues about fit, style, and context. Only a multimodal approach can capture the full complexity of fashion compatibility and personalization, as demonstrated by recent surveys~\cite{gupta2023survey,li2024personalized,wang2024explainable}.
+
+\section{Feature Extraction and Normalization}
+Feature extraction is the process of converting raw data (images, text) into meaningful, structured representations that can be used by machine learning models~\cite{liu2016deepfashion}. In our pipeline, we extract four types of features: body, face, item, and text. Each is projected into a common $512$-dimensional space for fusion.
+
+\subsection{Body Feature Extraction}
+Body features are extracted from each image using Mediapipe Pose, which detects a set of anatomical keypoints for each person. Let $I$ denote an input image. The pose estimator produces a set of $N_b$ body keypoints, each with 2D or 3D coordinates, represented as:
+\begin{equation}
+\mathbf{f}_{\text{body}} = [x_1, y_1, ..., x_{N_b}, y_{N_b}] \text{ or } [x_1, y_1, z_1, ..., x_{N_b}, y_{N_b}, z_{N_b}]
+\end{equation}
+These keypoints are concatenated, resulting in a ninety-nine (99)-dimensional embedding, which is then projected into the hidden space:
+\begin{equation}
+\mathbf{e}_{\text{body}} = W_{\text{body}} \mathbf{f}_{\text{body}} + \mathbf{b}_{\text{body}}
+\end{equation}
+\textit{Why body features?} Body shape and pose influence how outfits fit and look, making them essential for personalized and context-aware recommendations.
+
+\subsection{Face Feature Extraction}
+Facial features are extracted using Mediapipe Face Mesh, which provides four hundred sixty-eight (468) facial landmarks per image. The resulting vector $\mathbf{f}_{\text{face}}$ is a one thousand forty (1040)-dimensional embedding, projected as:
+\begin{equation}
+\mathbf{e}_{\text{face}} = W_{\text{face}} \mathbf{f}_{\text{face}} + \mathbf{b}_{\text{face}}
+\end{equation}
+This enables the model to capture fine-grained facial structure and shape information relevant to personalization.
+
+\subsection{Item Feature Extraction}
+Visual features for clothing items are extracted using a pre-trained CLIP model. For each image, the CLIP encoder produces a five hundred twelve (512)-dimensional embedding $\mathbf{f}_{\text{clip}}$, projected as:
+\begin{equation}
+\mathbf{e}_{\text{clip}} = W_{\text{clip}} \mathbf{f}_{\text{clip}} + \mathbf{b}_{\text{clip}}
+\end{equation}
+This process ensures that item-level visual information is aligned with other modalities.
+
+\subsection{Text Feature Extraction}
+Textual features are obtained by encoding the outfit description with a BERT model, resulting in a seven hundred sixty-eight (768)-dimensional vector $\mathbf{f}_{\text{text}}$, projected as:
+\begin{equation}
+\mathbf{e}_{\text{text}} = W_{\text{text}} \mathbf{f}_{\text{text}} + \mathbf{b}_{\text{text}}
+\end{equation}
+The text embedding captures semantic information about the outfit, style, and context.
+
+\section{Dataset processing}\label{Dataset}
+\paragraph{}
+We select the DeepFashion dataset for our proposed implementation, the dataset is processed to ensure that only relevant and high-quality samples were included for multi-modal analysis. 
+\paragraph{}
+This step involves filtering the dataset to retain only images that depict people actually wearing outfits, thereby enabling the extraction of biometric and contextual features. 
+\paragraph{}
+We further refine the dataset by selecting only those images where the person is in a frontal pose, ensuring that the full body along with the face and all clothing items are clearly visible. This step is crucial for accurate extraction of body and face features using pose estimation and face mesh techniques.
+\paragraph{}
+The dataset is augmented by pairing each retained image with its corresponding, cleaned textual description from the DeepFashion original dataset and saved onto a pre-processed dataset. 
+\paragraph{}
+This augmentation ensured that every image provides highly relevant context for our architecture to be robust for multi-modal feature extraction and personalized recommendation.
+
+\section{Feature Extraction and Normalization}
+
+The features are extracted from the image for visual embeddings and text for textual embeddings. However, the embeddings are of different dimensions and need to normalized. Therefore, we project all the embeddings into a hidden common dimensional space of $\mathbf{512-D}$ represented as,
+$\mathbf{W}_{\text{B}\,\text{F}\,\text{I}\,\text{T}}$.
+Once this pre-processing is done, the embeddings can be further used to build the architecture.
+
+\subsection{Body Feature Extraction}
+Body features are extracted from each image using Mediapipe Pose, which detects a set of anatomical keypoints for each person. 
+Let $I$ denote an input image. 
+The pose estimator produces a set of $N_b$ body keypoints, each with 2D or 3D coordinates, represented as
+
+\vspace{3mm}
+
+$\mathbf{f}_{\text{body}} = [x_1, y_1, ..., x_{N_b}, y_{N_b}]$ or $[x_1, y_1, z_1, ..., x_{N_b}, y_{N_b}, z_{N_b}]$. 
+
+\vspace{3mm}
+
+These keypoints are concatenated resulting in a 99-dimensional embedding which is then projected into a hidden dimensional embedding space using a learned linear transformation represented as,
+
+\vspace{3mm}
+
+$\mathbf{e}_{\text{body}} = W_{\text{body}} \mathbf{f}_{\text{body}} + \mathbf{b}_{\text{body}}$
+
+\subsection{Face Feature Extraction}
+Facial features are extracted using Mediapipe Face Mesh, which provides $468$ facial landmarks per image. The resulting vector $\mathbf{f}_{\text{face}}$ is a 1040-dimensional embedding that is projected into the common embedding space represented as,
+
+\vspace{3mm}
+
+$\mathbf{e}_{\text{face}} = W_{\text{face}} \mathbf{f}_{\text{face}} + \mathbf{b}_{\text{face}}$ 
+
+\vspace{3mm}
+
+This enables the model to capture fine-grained facial structure and shape information relevant to personalization.
+
+\subsection{Item Feature Extraction}
+Visual features for the clothing items are extracted using a pre-trained CLIP model. For each image, the CLIP encoder produces a $512$-dimensional embedding $\mathbf{f}_{\text{clip}}$. This embedding is projected into the shared space as,
+
+\vspace{3mm}
+
+$\mathbf{e}_{\text{clip}} = W_{\text{clip}} \mathbf{f}_{\text{clip}} + \mathbf{b}_{\text{clip}}$
+
+\vspace{3mm}
+
+This process ensures that item-level visual information is aligned with other modalities.
+
+\subsection{Text Feature Extraction}
+Textual features are obtained by encoding the outfit description with a BERT model, resulting in a $768$-dimensional vector $\mathbf{f}_{\text{text}}$. This vector is projected into the common space represented as,
+
+\vspace{3mm}
+
+$\mathbf{e}_{\text{text}} = W_{\text{text}} \mathbf{f}_{\text{text}} + \mathbf{b}_{\text{text}}$ 
+
+\vspace{3mm}
+
+The text embedding captures semantic information about the outfit, style, and context.
+
+\section{Multimodal Architecture}
+To formulate an architecture with the multi-modal features, we implement and compare several fusion strategies.
+\subsection{Concatenation}
+The concatenation strategy for fusion is a straightforward approach where the feature vectors from each modality are simply concatenated to form a single, longer vector. If you have $n$ modalities with projected embeddings $\mathbf{e}_1, \mathbf{e}_2, ..., \mathbf{e}n$, the concatenated fusion vector is, 
+
+\vspace{3mm}
+
+$ \mathbf{z}_{\text{concat}} = [\mathbf{e}_1; \mathbf{e}_2; \ldots; \mathbf{e}_n]$ denotes vector concatenation.
+
+\subsection{Adaptive/Gated fusion}
+In gated fusion, each modality's embedding $\mathbf{e}_i$ is weighted by a learnable gate,
+
+\vspace{3mm}
+
+$g_i = \sigma(\mathbf{w}_i^\top \mathbf{e}_i + b_i)$, 
+
+
+and the fused representation is $\mathbf{z} = \sum_i g_i \odot \mathbf{e}_i$. 
+
+\subsection{Attention}
+The attention-based works as, given a set of modality embeddings $\mathbf{e}_1, \mathbf{e}_2, ..., \mathbf{e}_n$, you first project them into queries $Q$, keys $K$, and values $V$,
+
+\vspace{3mm}
+
+$Q = [W_Q \mathbf{e}_1, ..., W_Q \mathbf{e}_n]^T \ K = [W_K \mathbf{e}_1, ..., W_K \mathbf{e}_n]^T ] \ V = [W_V \mathbf{e}_1, ..., W_V \mathbf{e}_n]^T $ where $W_Q, W_K, W_V$ are learnable projection matrices.
+
+\vspace{3mm}
+
+The attention output is then, 
+
+\vspace{3mm}
+
+$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^T}{\sqrt{d}}\right)V $ where $d$ is the dimensionality of the key vectors.
+
+
+\subsection{Transformer-based}
+Transformer-based fusion employs self-attention and cross-attention layers, where the attention mechanism is defined as,
+
+\vspace{3mm}
+
+$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}(QK^\top/\sqrt{d})V$, with $Q$, $K$, and $V$ constructed from the projected modality embeddings. 
+\paragraph{}
+The evaluation method involves training each fusion variant on the same train split of the dataset and comparing their performance on compatibility prediction and retrieval tasks over a test split.
+\paragraph{}
+Metrics such as loss-curve over the training epochs, and accuracy curves over the training epochs are used to determine which fusion strategy best captures the complementary information across modalities.
+
+\section{Compatibility Prediction}
+Our proposed \textit{Compatiblity Prediction task} leverages a multi-modal, gated fusion architecture that integrates diverse visual and textual cues in an outfit as opposed to the original \textit{Outfit-Transformer}, which relies on tranformer-based fusion of only characteristics i.e image and text features. Each modality is then passed through a corresponding gating mechanism (Body Gate, Face Gate, CLIP Gate, Text Gate), which learns to adaptively weight the contribution of each feature type based on the context of the outfit.
+
+\subsection{Architectural Overview}
+As illustrated in Figure~\ref{fig:compatiblity_architecture}, each item in an outfit is represented by a set of modality-specific features: body features, face features, CLIP features (Eimg), and text features (Etext). For both the query and candidate items, these features are first extracted using dedicated encoders. Each modality is then passed through a corresponding gating mechanism (Body Gate, Face Gate, CLIP Gate, Text Gate), which learns to adaptively weight the contribution of each feature type based on the context of the outfit.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{4_chapter4/results/gated_fusion_compatibility.png}
+    \caption{Outfit Compatibility-Prediction architecture}
+    \label{fig:compatiblity_architecture}
+\end{figure}
+
+% \paragraph{}
+
+The gated features from all modalities and items are then aggregated via a multi-modal feature fusion module. This fused representation is designed to capture complex inter-modal and inter-item relationships that are critical for assessing outfit compatibility. The resulting global outfit representation is subsequently passed through a multi-layer perceptron (MLP), which outputs a compatibility score in the range [0, 1], where higher values indicate greater compatibility.
+
+\paragraph{}
+
+The \textit{outfit compatibility predictor} is represented as, $$c = \sigma\left( \mathbf{W}_2 \cdot \mathrm{ReLU}(\mathbf{W}_1 \cdot \mathbf{z} + \mathbf{b}_1) + \mathbf{b}_2 \right)$$ where,
+$\mathbf{z}$ is the fused multi-modal feature vector, $(\mathbf{W}_1, \mathbf{W}_2)$ and $(\mathbf{b}_1, \mathbf{b}_2)$ are the weights and biases of the MLP layers, $\mathrm{ReLU}(\cdot)$ is the rectified linear unit activation,
+$\sigma(\cdot)$ is the sigmoid function, (c) is the predicted compatibility score in ([0, 1]).
+
+\subsection{Architectural Nuances and Advantages}
+The key innovation in our architecture lies in the use of learnable gates for each modality. These gates enable the model to dynamically adjust the influence of body, face, visual, and textual features, allowing it to focus on the most informative cues for a given outfit. This is particularly important in fashion, where the relevance of different modalities can vary significantly depending on the style, context, or item type.
+
+\paragraph{}
+
+By explicitly modeling and fusing multiple modalities, our approach overcomes the limitations of single-modality or simple concatenation-based methods. The gating mechanism not only improves the expressiveness of the fused representation but also enhances the model’s robustness to noisy or missing modalities.
+
+\paragraph{}
+
+This gated multi-modal fusion framework enables more accurate and context-aware compatibility prediction. The model learns a non-linear function that maps the fused multi-modal representation to a compatibility score, effectively capturing subtle relationships between items that are not apparent when using visual or textual features alone. Empirical results (see Section 4) demonstrate that our approach outperforms baseline and standard multi-modal transformers, validating the effectiveness of adaptive, gated fusion for the outfit compatibility prediction task.
+
+\section{Complementary Item Retrieval}
+Our approach for complementary item retrieval extends the gated multi-modal fusion framework to the task of recommending items that best complete a partial outfit, given a target specification. As illustrated in Figure~\ref{fig:complementary_item_retretrieval}, the model integrates features from all available modalities i.e \textit{CLIP} for item, \textit{MediaPipe-FaceMesh} for Face, \textit{MediaPipe-Pose} for Body, and \textit{BERT} for text features from the partial outfit items, and combines them with the target specification, which may include a text description and empty feature slots for missing modalities.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{4_chapter4/results/gated_fusion_retrieval.png}
+    \caption{Outfit Complementary Item-Retrieval architecture}
+    \label{fig:complementary_item_retretrieval}
+\end{figure}
+
+\subsection{Architecture Overview}
+Each item in the partial outfit is represented by its modality-specific features, which are processed through their respective gates (CLIP Gate, Face Gate, Body Gate). The target specification provides a text description and empty slots for other modalities, which are also passed through the appropriate gates (Text Gate, etc.). The outputs of all gates are fused in the feature fusion module to form a comprehensive target item embedding.
+
+\paragraph{}
+
+This embedding is designed to capture the compatibility between the partial outfit and the desired target item. The model then performs a K-nearest neighbors (KNN) search in the item embedding space to retrieve items from the catalog that are most compatible with the given partial outfit and target specification.
+\\
+\textit{The partial specification} is represented as, $$( \mathcal{O} = { \mathbf{f}_1, \mathbf{f}_2, \ldots, \mathbf{f}_n } )$$ denote the set of feature vectors for the partial outfit items where each $( \mathbf{f}_i )$ is a concatenation of gated modality features. $$\mathbf{f}i = g{\text{clip}}(\mathbf{v}i^{\text{clip}}),\ g{\text{face}}(\mathbf{v}i^{\text{face}}),\ g{\text{body}}(\mathbf{v}i^{\text{body}})]$$ where $( g{\text{mod}}(\cdot) )$ denotes the gating function for each modality.
+\\
+\textit{The target specification} is represented as,
+$$\mathbf{t} = [g_{\text{clip}}(\mathbf{0}),\ g_{\text{face}}(\mathbf{0}),\ g_{\text{body}}(\mathbf{0}),\ g_{\text{text}}(\mathbf{v}^{\text{text}})]$$ where $(\mathbf{0})$ denotes empty features for missing modalities and
+$(\mathbf{v}^{\text{text}})$ is the target description embedding.
+\\
+\textit{The fused target item embedding} is computed as,
+
+$$\mathbf{z}_{\text{target}} = \mathrm{Fusion}({\mathbf{f}i}{i=1}^n, \mathbf{t})$$
+\\
+To \textit{retrieve complementary items}, we perform KNN search in the embedding space,
+
+$$\text{Retrieved Items} = \mathrm{KNN}(\mathbf{z}_{\text{target}}, {\mathbf{z}j}{j=1}^M)$$
+where $( {\mathbf{z}_j} )$ are the embeddings of all catalog items
+
+
+
+\subsection{Architectural Nuances and Advantages}
+By leveraging gated fusion, our model adaptively weighs the contribution of each modality, making it robust to missing or noisy features and enabling it to focus on the most informative cues for the retrieval task. This results in more accurate and context-aware recommendations for completing partial outfits, thereby achieving outfit retrieval task.
+
+\section{Cross-Attention between Modalities}
+To further enhance the expressiveness of our multi-modal fusion framework, we incorporate cross-attention mechanisms between different modalities. The motivation for using cross-attention is to allow the model to dynamically learn interactions and dependencies between features from different modalities (e.g., body, face, text, CLIP), rather than treating them as independent or simply concatenating them. This enables the model to capture richer compatibility cues that arise from the interplay of visual and textual information.
+\subsection{Why Cross-Attention}
+Cross-attention enables the model to dynamically integrate information across modalities. For example, the body features are modulated by relevant textual, facial, or visual-item cues. 
+
+\paragraph{}
+
+It helps in capturing complex inter-modal relationships that are critical for fashion compatibility, such as how a textual description may influence the interpretation of visual features, thereby improving robustness to missing or noisy modalities, as the model can rely more on the most informative modalities for a given context.
+
+\paragraph{}
+
+By leveraging cross-attention, our model learns a more holistic and context-aware representation of each item and the outfit as a whole, leading to improved performance in both compatibility prediction and complementary item retrieval tasks.
+\subsection{Implementation of Cross-Attention}
+Given modality-specific feature vectors for each item, we apply cross-attention layers that enable each modality to attend to the features of the others. For example, the body feature vector can attend to the text, face, and CLIP features, and vice versa. This is achieved by treating the feature vector of one modality as the query, and the feature vectors of the other modalities as keys and values in the attention mechanism.
+
+\paragraph{}
+
+For a given query modality ( m ) with feature vector $( \mathbf{q}_m )$, and a set of other modalities $( \mathcal{M} )$, the cross-attention output is computed as,
+\\
+\\
+$$[ \mathrm{CrossAttn}_m(\mathbf{q}m, {\mathbf{k}j, \mathbf{v}j}{j \in \mathcal{M}}) = \sum{j \in \mathcal{M}} \alpha{mj} \mathbf{v}j ]$$ 
+\\
+where the attention weights are given by,
+\\
+$$[ \alpha{mj} = \frac{\exp\left(\frac{\mathbf{q}_m^\top \mathbf{k}j}{\sqrt{d}}\right)}{\sum{l \in \mathcal{M}} \exp\left(\frac{\mathbf{q}_m^\top \mathbf{k}_l}{\sqrt{d}}\right)} ]$$
+\\
+Here, $( \mathbf{k}_j )$ and $( \mathbf{v}_j )$ are the key and value vectors for modality ( j ), and ( d ) is the feature dimension.
+
+
+% ---------------------------------------------------------------------------
+% ----------------------- end of thesis sub-document ------------------------
+% ---------------------------------------------------------------------------

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[node distance=1.5cm]
+    % Input features
+    \node[draw, rectangle] (visual) at (0,0) {Visual Features};
+    \node[draw, rectangle] (text) at (0,-1.5) {Text Features};
+    \node[draw, rectangle] (body) at (0,-3) {Body Features};
+    \node[draw, rectangle] (face) at (0,-4.5) {Face Features};
+    
+    % Self-Attention blocks
+    \node[draw, rectangle, minimum width=2cm] (sa1) at (3,0) {Self-Attention};
+    \node[draw, rectangle, minimum width=2cm] (sa2) at (3,-1.5) {Self-Attention};
+    \node[draw, rectangle, minimum width=2cm] (sa3) at (3,-3) {Self-Attention};
+    \node[draw, rectangle, minimum width=2cm] (sa4) at (3,-4.5) {Self-Attention};
+    
+    % Cross-Attention
+    \node[draw, rectangle, minimum width=2cm, minimum height=3cm] (cross) at (6,-2.25) {Cross-Attention};
+    
+    % Output
+    \node[draw, rectangle] (output) at (9,-2.25) {Fused Features};
+    
+    % Connections
+    \draw[->, thick] (visual) -- (sa1);
+    \draw[->, thick] (text) -- (sa2);
+    \draw[->, thick] (body) -- (sa3);
+    \draw[->, thick] (face) -- (sa4);
+    \draw[->, thick] (sa1) -- (cross);
+    \draw[->, thick] (sa2) -- (cross);
+    \draw[->, thick] (sa3) -- (cross);
+    \draw[->, thick] (sa4) -- (cross);
+    \draw[->, thick] (cross) -- (output);
+\end{tikzpicture}

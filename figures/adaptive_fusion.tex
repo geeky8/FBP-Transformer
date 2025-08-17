@@ -1,0 +1,30 @@
+\begin{tikzpicture}[node distance=1.5cm]
+    % Input features
+    \node[draw, rectangle] (visual) at (0,0) {Visual Features};
+    \node[draw, rectangle] (text) at (0,-1.5) {Text Features};
+    \node[draw, rectangle] (body) at (0,-3) {Body Features};
+    \node[draw, rectangle] (face) at (0,-4.5) {Face Features};
+    
+    % Attention blocks
+    \node[draw, rectangle, minimum width=2cm] (att1) at (3,0) {Attention};
+    \node[draw, rectangle, minimum width=2cm] (att2) at (3,-1.5) {Attention};
+    \node[draw, rectangle, minimum width=2cm] (att3) at (3,-3) {Attention};
+    \node[draw, rectangle, minimum width=2cm] (att4) at (3,-4.5) {Attention};
+    
+    % Adaptive fusion
+    \node[draw, rectangle, minimum width=2cm, minimum height=3cm] (adaptive) at (6,-2.25) {Adaptive\\Fusion};
+    
+    % Output
+    \node[draw, rectangle] (output) at (9,-2.25) {Fused Features};
+    
+    % Connections with attention weights
+    \draw[->, thick] (visual) -- (att1);
+    \draw[->, thick] (text) -- (att2);
+    \draw[->, thick] (body) -- (att3);
+    \draw[->, thick] (face) -- (att4);
+    \draw[->, thick] (att1) -- (adaptive) node[midway, above] {$\\alpha_1$};
+    \draw[->, thick] (att2) -- (adaptive) node[midway, above] {$\\alpha_2$};
+    \draw[->, thick] (att3) -- (adaptive) node[midway, below] {$\\alpha_3$};
+    \draw[->, thick] (att4) -- (adaptive) node[midway, below] {$\\alpha_4$};
+    \draw[->, thick] (adaptive) -- (output);
+\end{tikzpicture}

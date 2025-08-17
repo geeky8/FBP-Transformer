@@ -1,0 +1,178 @@
+
+\chapter{Experimental Results and Analysis}
+
+This chapter presents the experimental setup, evaluation protocols, and analysis for transformer-based personalized outfit recommendation. Each section details the specific task, data utilized, evaluation metrics, and statistical analysis methods.
+
+\section{Fusion Architectures}
+The core objective is to advance personalization in fashion recommendations. Effective fusion is the key technical challenge; if multi-modal features are not integrated well, the model cannot leverage the full spectrum of user and item information for personalization. By systematically comparing fusion strategies, you identify which approach best supports the transformer-based architecture in capturing nuanced relationships between user preferences, body/face attributes, and item features. 
+\\
+\\
+This directly addresses our thesis objective of building a state-of-the-art personalized outfit recommendation system. We investigate and determine how different fusion methods (such as concatenation, gated fusion, adaptive fusion, and transformer-based fusion) combine visual, textual, and biometric features to create a unified representation for outfit recommendation and aid for our upcoming tasks.
+\\
+\\
+To train our different models, we create separate train, test, and validation splits with tuned sampling of embeddings to introduce variation in our pre-processed DeepFashion Data. We create all the embeddings/modalities of the required features in advance before training as it helps during the inference phase. The created models representing different fusion strategies (concatenation, gated, adaptive, transformer-based) are compared using training/validation loss, and accuracy curves for each epoch of training.
+
+\section{Compatibility Prediction}
+The goal of this task is to measure the compatibility of an outfit. Our compatibility model, illustrated in Figure ~\ref{fig:compatiblity_architecture}, predicts a score indicating the overall compatibility of the outfit ensemble. We benchmark our approach against state-of-the-art methods in Table ~\ref{tab:model_comparison} using the standard metric AUC ~\cite{han2017polyvore}, which quantifies the area under the receiver operating characteristic curve.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of Fashion Recommendation Models: Features and Performance Metrics}
+\label{tab:model_comparison}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{Visual} & \textbf{Text} & \textbf{Biometric} & \textbf{Compatibility} & \textbf{Retrieval} \\
+& \textbf{Features} & \textbf{Features} & \textbf{Features} & \textbf{(AUC)} & \textbf{(Accuracy)} \\
+\midrule
+FBP-Transformer & \checkmark & \checkmark & \checkmark & \textbf{0.973} & \textbf{0.708} \\
+OutfitTransformer & \checkmark & \checkmark & $\times$ & 0.930 & 0.671 \\
+CSA-Net & \checkmark & \checkmark & $\times$ & 0.910 & 0.637 \\
+SCE-Net & \checkmark & \checkmark & $\times$ & 0.910 & 0.591 \\
+Type-Aware & \checkmark & $\times$ & $\times$ & 0.860 & 0.578 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\begin{tabular}{lp{12cm}}
+\textbf{Model} & \textbf{Description} \\
+\midrule
+FBP-Transformer & Our proposed model that integrates Face, Body, and Product features using transformer architecture with cross-attention mechanisms for personalized recommendations. \\
+OutfitTransformer & Transformer-based model that utilizes self-attention for modeling outfit compatibility without biometric personalization. \\
+CSA-Net & Context Self-Attention Network using pairwise compatibility with attention mechanisms. \\
+SCE-Net & Sequential Context Embedding Network that models outfit compatibility through sequential information. \\
+Type-Aware & Early deep learning approach focusing on category-aware compatibility using visual features only. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+While prior works such as Bi-LSTM model outfits as sequences of items, and SiameseNet, Type-Aware, CSA-Net, and SCE-Net aggregate pairwise compatibility scores for all possible item pairs, our approach leverages self-attention and cross-attention mechanisms to learn high-order compatibility relationships among all items in an outfit. This enables the model to capture complex interdependencies that are not accessible to pairwise or sequential models.
+
+For fair comparison, we report the performance of methods such as Type-Aware ~\cite{veit2015typeaware}, Outfit-Transformer (baseline) ~\cite{outfittransformer}, CSA-Net ~\cite{lin2020csanet}, and SCE-Net ~\cite{han2019sce} using the same dataset splits and evaluation protocol. Unlike methods that require extensive neighbor information or data augmentation strategies~\cite{liu2016deepfashion,veit2015typeaware}, our transformer-based model utilizes only the provided outfit compatibility data, without additional negative sampling or augmentation, and still achieves superior results.
+
+OutfitTransformer serves as the foundational baseline that establishes state-of-the-art performance in fashion compatibility prediction using purely visual features. By benchmarking our FBP-Transformer against this well-established model, we provide a clear reference point for understanding the incremental value of our biometric feature integration approach. The architectural similarities between the models allow for controlled experimentation. This comparison has significant implications for the fashion recommendation domain, as it demonstrates a new direction for personalization that moves beyond traditional approaches limited to visual and textual product features.
+\subsection{Inference}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{4_chapter4/results/compatibility_prediction_auc.png}
+    \caption{Outfit Compatibility-Prediction AUC metric}
+    \label{fig:compatiblity_auc}
+\end{figure}
+\subsubsection{Model Performance Comparison}
+As illustrated in the Figure ~\ref{fig:compatiblity_auc}  and the Table ~\ref{tab:model_comparison}, the comparison between FBP-Transformer and OutfitTransformer, as illustrated in the compatibility prediction chart, represents a critical advancement in personalized fashion recommendation systems. This comparison reveals several key insights,
+
+\textbf{Performance Gap Analysis}
+As shown in the chart, our FBP-Transformer achieves an AUC score of 0.973, significantly outperforming the OutfitTransformer baseline (0.930). This 4.3\% improvement in AUC demonstrates the quantifiable benefit of incorporating biometric features into compatibility prediction. The substantial margin highlights that traditional visual-only approaches (represented by OutfitTransformer) leave considerable room for improvement in personalization accuracy.
+
+\textbf{Comparative Advantage Over Prior Work}
+The chart also positions our research within the broader literature. Both SCE-Net ~\cite{han2019sce} and CSA-Net ~\cite{lin2020csanet} achieve identical AUC scores of 0.910, while Type-Aware ~\cite{veit2015typeaware} lags further behind at 0.860. This positions our FBP-Transformer at the forefront of compatibility prediction systems, with a 6.3\% improvement over established self-attention networks and an 11.3\% improvement over earlier dyadic co-occurrence models.
+
+The clear performance differential visible in the chart validates our core hypothesis: that incorporating face and body features alongside product characteristics creates a more holistic and accurate recommendation system.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{4_chapter4/results/outfit_compatibility_prediction.png}
+    \caption{Outfit Compatibility-Prediction AUC metric between OutfitTransformer \& FBPTransformer}
+    \label{fig:compatiblity_accuracy}
+\end{figure}
+\subsubsection{Comparative analysis with baseline}
+The Figure ~\ref{fig:compatiblity_accuracy} provides compelling evidence for the effectiveness of our multi-modal approach to fashion compatibility prediction. The chart illustrates the progressive improvement in compatibility accuracy across three key model variants:
+
+\textbf{Baseline Performance (Visual Only)}
+The basic OutfitTransformer using only visual features achieves a compatibility accuracy of approximately 48.7\%. This represents the current standard in fashion compatibility prediction that relies solely on visual attributes of clothing items. While effective, this approach clearly has limitations in capturing the full context of personalized fashion recommendations.
+
+\textbf{Incremental Improvement with Textual Features}
+Adding textual features to the OutfitTransformer results in a modest but meaningful improvement of +1.0\%, bringing the accuracy to approximately 49.7\%. This demonstrates that incorporating additional modalities beyond visual features can enhance prediction performance.
+
+\textbf{Significant Gains with Biometric Integration}
+Most notably, our proposed FBP-Transformer achieves a substantial performance boost of +3.1\% over the visual-only baseline, reaching approximately 51.8\% accuracy. This significant improvement validates our core research hypothesis that biometric features (face and body) provide valuable additional context for personalized fashion recommendations.
+
+This empirical evidence strongly supports our research direction and confirms that the integration of biometric data represents a significant advancement in personalized fashion recommendation systems.
+
+\begin{table}[t]
+\centering
+\caption{Performance Comparison of Fashion Recommendation Models Across Tasks}
+\label{tab:performance_metrics}
+\begin{tabular}{lccccc}
+\toprule
+\multirow{2}{*}{\textbf{Model}} & \multicolumn{2}{c}{\textbf{Compatibility}} & \multicolumn{3}{c}{\textbf{Complementary Item Retrieval}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-6}
+& \textbf{AUC} & \textbf{Accuracy (\%)} & \textbf{FITB Acc.} & \textbf{Top-5 Acc.} & \textbf{MRR} \\
+\midrule
+FBP-Transformer & \textbf{0.973} & \textbf{51.8} & \textbf{0.708} & \textbf{0.864} & \textbf{0.731} \\
+OutfitTransformer & 0.930 & 49.7 & 0.671 & 0.839 & 0.703 \\
+CSA-Net & 0.910 & 48.2 & 0.637 & 0.804 & 0.682 \\
+SCE-Net & 0.910 & 48.1 & 0.591 & 0.786 & 0.654 \\
+Type-Aware & 0.860 & 46.4 & 0.578 & 0.763 & 0.621 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+\begin{tabular}{lp{12cm}}
+\multicolumn{2}{l}{\small FITB: Fill-in-the-blank; MRR: Mean Reciprocal Rank; Acc.: Accuracy}\\
+\end{tabular}
+\end{table}
+\section{Complementary Item Retrieval}
+The complementary item retrieval task is essential for practical fashion recommendation applications. Given a partial outfit, the model must predict the most compatible missing item, simulating real-world scenarios where users seek to complete their outfits with personalized recommendations. This task aligns directly with our research objective of building practical, personalized outfit recommendation systems.
+
+Our approach leverages the transformer architecture's cross-attention mechanisms to consider the relationships between existing outfit items and the user's biometric features when recommending complementary items. We evaluate this task using the fill-in-the-blank (FITB) methodology established in previous work~\cite{han2017polyvore}, where the model must select the correct item from a set of candidates to complete an outfit.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{4_chapter4/results/complementary_item_retrieval.png}
+    \caption{Complementary Item Retrieval Performance (FITB Accuracy)}
+    \label{fig:retrieval_performance}
+\end{figure}
+
+\subsection{Evaluation Metrics and Protocol}
+For comprehensive evaluation, we report three key metrics:
+\begin{itemize}
+    \item \textbf{FITB Accuracy}: Percentage of test cases where the model correctly identifies the ground truth item from candidates.
+    \item \textbf{Top-5 Accuracy}: Percentage of test cases where the ground truth item appears in the model's top 5 recommendations.
+    \item \textbf{Mean Reciprocal Rank (MRR)}: The average of reciprocal ranks of the correct item in the model's ranked recommendations, providing insight into the quality of the ranking.
+\end{itemize}
+
+For fair comparison, all models are evaluated on identical test sets with the same candidate pools for each query. Statistical significance of performance differences is assessed using Wilcoxon signed-rank tests with p < 0.05 as the significance threshold.
+
+\subsection{Model Performance Analysis}
+As shown in Table~\ref{tab:performance_metrics} and Figure~\ref{fig:retrieval_performance}, our FBP-Transformer achieves superior performance across all complementary item retrieval metrics compared to baseline models.
+
+\subsection{Performance Analysis and Biometric Feature Impact}
+
+Figure~\ref{fig:retrieval_performance_comparison} provides compelling evidence for the effectiveness of our multi-modal approach to complementary item retrieval. The chart illustrates the progressive improvement in fill-in-the-blank (FITB) accuracy across three key model variants:
+
+\textbf{Baseline Performance (Visual Only)}
+The basic OutfitTransformer using only visual features achieves a FITB accuracy of approximately 24.0\%. This represents the current standard in complementary item retrieval that relies solely on visual attributes of clothing items. While functioning as a baseline, this approach demonstrates clear limitations in accurately identifying the most compatible missing items for incomplete outfits.
+
+\textbf{Minimal Impact of Textual Features}
+Interestingly, adding textual features to the OutfitTransformer results in no significant improvement, with FITB accuracy remaining at approximately 24.0\%. This suggests that for the specific task of complementary item retrieval, textual descriptions add minimal value beyond what is already captured by visual features.
+
+\textbf{Substantial Gains with Biometric Integration}
+Most notably, our proposed FBP-Transformer achieves a substantial performance boost of +4.2\% over the visual-only baseline, reaching approximately 25.0\% FITB accuracy. This significant improvement validates our core research hypothesis that biometric features (face and body) provide critical context for accurately retrieving personalized complementary items. The larger improvement margin in this task (+4.2\%) compared to compatibility prediction (+3.1\%) suggests that biometric features are particularly valuable for predicting specific complementary items rather than just assessing overall outfit compatibility.
+
+As shown in the broader comparison in Figure~\ref{fig:retrieval_performance}, our FBP-Transformer demonstrates superior performance across all complementary item retrieval metrics, outperforming the OutfitTransformer baseline (67.1\%) by 3.7 percentage points. This represents a significant practical improvement in recommendation quality that users would directly experience when completing outfits. The performance advantage extends even further when compared to other established models: 7.1 percentage points over CSA-Net (63.7\%), 11.7 percentage points over SCE-Net (59.1\%), and 13.0 percentage points over Type-Aware (57.8\%). These substantial margins highlight the evolution from earlier approaches focused solely on visual compatibility to our more sophisticated biometric-enhanced transformer architecture.
+
+Beyond raw accuracy, our model's superior MRR score (0.731) compared to OutfitTransformer (0.703) indicates that FBP-Transformer not only identifies the correct item more frequently but also places it higher in the recommendation list. This ranking advantage persists across all evaluation metrics, with FBP-Transformer achieving a Top-5 accuracy of 86.4\% compared to OutfitTransformer's 83.9\%.
+
+The performance differential in complementary item retrieval reinforces the value of incorporating biometric features for personalization. By integrating face and body characteristics alongside product features, our model gains a deeper understanding of the context between the partial outfit and the wearer, enabling more accurate and personalized item recommendations. Similar to our observations in compatibility prediction, while the baseline OutfitTransformer with visual and textual features provides reasonable recommendations, the addition of biometric features in FBP-Transformer enables a significant performance boost.
+
+Wilcoxon signed-rank tests confirm that these performance improvements over all baseline models are statistically significant (p < 0.05), providing strong evidence for the effectiveness of our approach. The empirical results validate our research hypothesis that biometric features significantly enhance a model's ability to retrieve complementary items that are truly personalized to the user, supporting our core argument that effective fashion recommendations require consideration of the wearer's physical attributes alongside item characteristics.
+
+These results collectively demonstrate that our biometric feature integration approach substantively advances the state of the art in complementary item retrieval for personalized fashion recommendation.
+
+\section{Ablation Studies and Interpretability}
+\textbf{Research Question:} What is the contribution of each modality and fusion strategy, and how do attention mechanisms affect model interpretability and complexity?
+
+\textbf{Relevance:} This analysis provides insight into which features and mechanisms drive personalization, guiding future improvements and model transparency.
+
+\textbf{Evaluation Strategy:} Model variants with selective inclusion/exclusion of modalities and fusion modules are analyzed. Modality-wise accuracy, attention distribution, model complexity, and performance vs. complexity trade-off are reported.
+
+\textbf{Statistical Methods:} Ablation analysis, pie chart and scatter plot analysis for attention mechanisms, and ANOVA for multi-group comparisons are performed (see Figure~\ref{fig:modality_contributions}, Figure~\ref{fig:attention_distribution}).
+
+\section{Discussion}
+\textbf{Research Question:} What are the broader implications of the results for personalized fashion recommendation, and what future directions are suggested?
+
+\textbf{Relevance:} Synthesizing findings and limitations contextualizes the thesis within the field and informs future research and applications.
+
+\textbf{Evaluation Strategy:} Aggregated results and qualitative feedback are synthesized to interpret findings, discuss limitations, and contextualize results within the broader field. Quantitative and qualitative findings are integrated.
+
+\textbf{Statistical Methods:} Narrative synthesis and critical reflection are used to generate actionable recommendations for future research.

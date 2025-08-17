@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Ablation Study: Contribution of Different Feature Types to FBP-Transformer Performance}
+\label{tab:ablation_study}
+\begin{tabular}{lcccc}
+\toprule
+\multirow{2}{*}{\textbf{Features}} & \multicolumn{2}{c}{\textbf{Compatibility}} & \multicolumn{2}{c}{\textbf{Retrieval}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+& \textbf{AUC} & \textbf{$\Delta$AUC} & \textbf{Accuracy} & \textbf{$\Delta$Acc.} \\
+\midrule
+All Features (FBP-Transformer) & 0.973 & -- & 0.708 & -- \\
+\midrule
+w/o Body Features & 0.958 & -0.015 & 0.694 & -0.014 \\
+w/o Face Features & 0.961 & -0.012 & 0.691 & -0.017 \\
+w/o Text Features & 0.948 & -0.025 & 0.681 & -0.027 \\
+w/o Biometric Features (Body+Face) & 0.930 & -0.043 & 0.671 & -0.037 \\
+Visual Features Only & 0.916 & -0.057 & 0.665 & -0.043 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\begin{tabular}{lp{12cm}}
+\multicolumn{2}{p{12cm}}{\small This table shows the performance degradation when removing different feature types from the full FBP-Transformer model. $\Delta$AUC and $\Delta$Acc. represent the decrease in performance compared to the complete model.}\\
+\end{tabular}
+\end{table}

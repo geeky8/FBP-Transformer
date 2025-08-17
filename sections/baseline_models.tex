@@ -1,0 +1,15 @@
+\subsection{Baseline Models}
+
+Our experimental evaluation compares the proposed FBP-Transformer with several state-of-the-art models:
+
+\begin{itemize}
+    \item \textbf{Type-Aware}~\cite{veit2015typeaware}: A pioneering approach that learns visual clothing style with heterogeneous dyadic co-occurrences. This model leverages a Siamese CNN architecture to learn compatibility relationships between clothing items based on their visual features and category information.
+    
+    \item \textbf{SCE-Net (Sequential Context Embedding Network)}~\cite{han2019sce}: This model employs bidirectional LSTMs to learn fashion compatibility by treating outfits as sequences. It captures the sequential nature of fashion items and their contextual relationships within outfits.
+    
+    \item \textbf{CSA-Net (Channel Self-Attention Network)}~\cite{ma2020csanet}: A sophisticated network that utilizes channel self-attention mechanisms to learn clothing compatibility. CSA-Net addresses the challenge of modeling complex relationships between fashion items by employing attention mechanisms that focus on the most relevant feature channels for compatibility assessment.
+    
+    \item \textbf{OutfitTransformer}~\cite{han2023outfittransformer}: A transformer-based approach that uses self-attention to model outfit compatibility. Unlike our FBP-Transformer, it does not incorporate biometric features for personalization.
+\end{itemize}
+
+These baselines represent the evolution of fashion compatibility models, from early approaches (Type-Aware) focusing primarily on visual features to more advanced models leveraging sequential modeling (SCE-Net), attention mechanisms (CSA-Net), and transformer architectures (OutfitTransformer). Our FBP-Transformer builds upon these foundations while introducing critical biometric feature integration for enhanced personalization.

@@ -1,0 +1,97 @@
+% this file is called up by thesis.tex
+% content in this file will be fed into the main document
+
+%: ----------------------- introduction file header -----------------------
+\chapter{Introduction}
+
+% the code below specifies where the figures are stored
+\ifpdf
+    \graphicspath{{1_introduction/figures/PNG/}{1_introduction/figures/PDF/}{1_introduction/figures/}}
+\else
+    \graphicspath{{1_introduction/figures/EPS/}{1_introduction/figures/}}
+\fi
+
+% ----------------------------------------------------------------------
+%: ----------------------- introduction content ----------------------- 
+% ----------------------------------------------------------------------
+
+Fashion recommendation has rapidly evolved with the advent of artificial intelligence, transforming how users discover, select, and style clothing in digital environments. Traditional systems relied on simple visual similarity or manual rules, but modern approaches leverage deep learning and multi-modal architectures to deliver personalized, context-aware suggestions~\cite{liu2016deepfashion,veit2015typeaware,han2019sce,rostamzadeh2018fashiongen}. The rise of FashionAI has enabled the modeling of complex relationships between items, user preferences, and contextual factors, leading to more satisfying and relevant recommendations.
+
+Recent advances in outfit recommendation focus on two foundational tasks: predicting the compatibility of items within an outfit and retrieving complementary items to complete a look~\cite{han2023outfittransformer,li2024personalized,gupta2023survey}. Compatibility prediction ensures that suggested ensembles are visually and stylistically harmonious, while complementary item retrieval enables the system to recommend pieces that enhance or complete a partial outfit. These capabilities underpin applications such as virtual try-on, capsule wardrobe generation, and automated styling services.
+
+A variety of architectures have been proposed to address these challenges. Early models, such as FashionNet~\cite{liu2017fashionnet} and Type-Aware networks~\cite{veit2015typeaware}, introduced large-scale datasets and deep learning frameworks for learning compatibility signals. More recent works employ graph neural networks (e.g., BipartiteGCN~\cite{bipartitegcn}, OutfitGNN~\cite{outfitgnn}), attention-based fusion (e.g., FashionVibes~\cite{fashionvibes}, MultiModal-Fashion~\cite{multimodalfashion}), and multi-modal integration of image, text, and biometric features~\cite{li2024personalized,wang2024explainable}. These advances have significantly improved the expressiveness, personalization, and interpretability of fashion recommendation systems.
+
+Despite these achievements, key challenges remain. The integration of user-specific and biometric data—such as body shape, facial features, and style preferences—is still rare, yet crucial for true personalization~\cite{gupta2023survey}. Additionally, the interpretability of recommendations and the ability to explain why certain items are suggested are important for user trust and engagement~\cite{wang2024explainable}.
+
+This thesis addresses these gaps by proposing a novel multi-modal, biometric-aware architecture for outfit recommendation. By combining state-of-the-art feature extraction, adaptive fusion, and cross-attention mechanisms, our approach delivers more nuanced, context-aware, and personalized fashion recommendations, setting a new benchmark for the field.
+
+\nomenclature{DAPI}{4',6-diamidino-2-phenylindole; a fluorescent stain that binds strongly to DNA and serves to marks the nucleus in fluorescence microscopy} 
+
+
+\vspace{10mm}
+
+Usually, the first Chapter of a Dissertation has the following headings (see below). Your dissertation may have different ones, so change these as you wish.
+
+% here we declare a new section
+
+\section{Aims and Objectives} 
+
+The primary aim of this dissertation is to advance the field of AI-based fashion recommendation by developing a robust, multi-modal, and biometric-aware architecture for personalized outfit recommendation. The specific objectives are:
+
+\begin{itemize}
+    \item To curate and process high-quality, context-rich fashion datasets suitable for multi-modal analysis and personalized recommendations.
+    \item To extract and integrate body, face, item, and text features using state-of-the-art computer vision and natural language processing models.
+    \item To design and implement adaptive fusion and cross-attention modules that capture complex inter-modal relationships and user-specific context.
+    \item To empirically evaluate the proposed architecture on core tasks: outfit compatibility prediction and complementary item retrieval, using rigorous metrics and ablation studies.
+    \item To enhance the interpretability and trustworthiness of recommendations through explainable AI techniques and user-centric evaluation.
+\end{itemize}
+
+
+
+% here we declare a new section
+\section{Methodology}
+
+To address the challenges of personalized outfit recommendation, this research adopts a multi-modal, biometric-aware methodology. The approach begins with rigorous dataset curation, selecting only high-quality, context-rich samples from state-of-the-art fashion datasets such as DeepFashion~\cite{liu2016deepfashion}, Polyvore~\cite{han2017polyvore}, and FashionGen~\cite{rostamzadeh2018fashiongen}. Each image is paired with cleaned textual descriptions and annotated with style, category, and user information, enabling robust multi-modal analysis.
+
+Feature extraction is performed across four modalities: body, face, item, and text. Body and face features are obtained using advanced pose estimation and facial landmark models (e.g., MediaPipe Pose~\cite{lugaresi2019mediapipe}, FaceMesh~\cite{grishchenko2020mediapipe}), capturing biometric cues essential for personalization. Item features are extracted using deep visual encoders such as CLIP~\cite{radford2021learning} and ResNet~\cite{he2016resnet}, while text embeddings are generated using transformer-based models like BERT~\cite{devlin2019bert} and ALBERT~\cite{lan2020albert}.
+
+All embeddings are projected into a common 512-dimensional space to facilitate effective fusion. The fusion module employs adaptive gating and cross-attention mechanisms, allowing the model to dynamically weigh and integrate information from each modality. This enables the system to capture complex inter-modal relationships, such as how body shape and facial features interact with clothing style and textual context.
+
+The architecture is trained and evaluated on two core tasks: outfit compatibility prediction and complementary item retrieval. Compatibility prediction leverages gated fusion to assess whether a set of items forms a harmonious ensemble, while complementary retrieval uses KNN search in the fused embedding space to recommend items that best complete a partial outfit. Performance is measured using accuracy, AUC, top-k retrieval, and interpretability metrics, with ablation studies conducted to assess the contribution of each modality and fusion strategy.
+
+% here we declare a new section
+\section{Research Contribution}
+
+The primary research contribution of this thesis is the development of a novel FBP-Transformer architecture for personalized outfit recommendation. Key innovations include:
+
+\begin{itemize}
+    \item Integration of multi-modal and biometric features (body, face, item, text) for robust personalization.
+    \item Adaptive fusion and cross-attention modules that capture complex inter-modal relationships and context.
+    \item Rigorous dataset curation and processing for high-quality, context-rich training and evaluation.
+    \item Empirical validation on state-of-the-art benchmarks, demonstrating superior performance in compatibility prediction and complementary item retrieval.
+    \item Enhanced interpretability and user trust through explainable recommendations and ablation analysis.
+\end{itemize}
+
+This work sets a new benchmark for fashion AI, advancing the field toward more nuanced, context-aware, and user-centric recommendation systems.
+
+
+\section{Thesis Outline} 
+
+The structure of this dissertation is as follows:
+
+\begin{itemize}
+    \item \textbf{Chapter One: Introduction} — Presents the motivation, background, aims, objectives, methodology, and research contributions of this work.
+    \item \textbf{Chapter Two: Background and Related Work} — Reviews the evolution of fashion recommendation systems, key datasets, architectures, and recent advances in multi-modal and biometric-aware models.
+    \item \textbf{Chapter Three: Proposed Approach} — Details the FBP-Transformer architecture, including dataset processing, feature extraction, fusion strategies, and technical innovations.
+    \item \textbf{Chapter Four: Experimental Results and Analysis} — Describes the experimental setup, evaluation metrics, results, and ablation studies, comparing the proposed method to state-of-the-art baselines.
+    \item \textbf{Chapter Five: Discussion} — Interprets the findings, discusses limitations, and explores implications for real-world applications and future research.
+    \item \textbf{Chapter Six: Conclusion and Future Work} — Summarizes the contributions, draws final conclusions, and suggests directions for future work in fashion AI.
+\end{itemize}
+
+Additional appendices and supplementary materials are provided to support the main text, including code, data samples, and extended results.
+
+
+% ----------------------------------------------------------------------
+
+
+

@@ -1,0 +1,57 @@
+\chapter{Background and Related Work}
+
+Fashion recommendation systems have rapidly evolved, yet several critical challenges remain unaddressed. Our research is motivated by four major pillars: the lack of true personalization in transformer-based approaches, the need for robust outfit compatibility prediction and complementary item retrieval, the diversity and limitations of multimodal fusion strategies, and the importance of cross-attention for capturing inter-feature relationships.
+
+\section{Personalization in Transformer-Based Fashion Models}
+Despite the success of transformer architectures in vision and language tasks, most existing fashion recommendation systems do not incorporate user-specific or biometric information. Works such as FashionBERT-v2~\cite{fashionbert}, FashionVLP~\cite{fashionvlp}, and OutfitTransformer~\cite{outfittransformer} focus on modeling item compatibility and style using visual and textual features, but treat the user as a passive entity. Even advanced models like StyleFusion~\cite{stylefusion} and MultiModal-Fashion~\cite{multimodalfashion} restrict themselves to item-level or set-level representations, without leveraging user or biometric data. PersonalFit~\cite{personalfit} is a rare exception, introducing body measurements, but it does not use transformer-based fusion or cross-modal attention, and facial features remain unexplored. This gap highlights the need for architectures that can personalize recommendations by integrating user-specific physical characteristics.
+
+\section{Outfit Compatibility Prediction}
+Outfit compatibility prediction is a foundational problem in fashion AI, aiming to assess whether a set of items forms a visually and stylistically coherent ensemble. Early works such as DeepFashion~\cite{deepfashion2016} and FashionNet~\cite{fashionnet2017} established the importance of compatibility prediction by introducing large-scale datasets and deep learning models that could learn compatibility signals from co-occurrence and style labels. More recent models, including BipartiteGCN~\cite{bipartitegcn}, OutfitGNN~\cite{outfitgnn}, and FashionVibes~\cite{fashionvibes}, have advanced the state of the art by modeling item relationships as graphs or leveraging attention mechanisms to capture complex dependencies among items. However, these approaches often focus on visual and textual features, with limited attention to user-specific or biometric information. Our FBP-Transformer extends this line of work by incorporating multi-modal and biometric data, enabling more nuanced and personalized compatibility assessments.
+
+\section{Complementary Item Retrieval}
+Complementary item retrieval is the task of recommending items that complete or enhance a given outfit, addressing the practical need for users to find missing pieces that match their style or context. While some early systems treated retrieval as a nearest-neighbor search in embedding space, recent research has explored more sophisticated approaches. For example, BipartiteGCN~\cite{bipartitegcn} and OutfitGNN~\cite{outfitgnn} use graph-based reasoning to identify items that are not only compatible but also complementary within the context of an outfit. FashionVibes~\cite{fashionvibes} and MultiModal-Fashion~\cite{multimodalfashion} further leverage attention and multi-modal fusion to improve retrieval quality. Despite these advances, most existing methods do not fully exploit user-specific or biometric data, nor do they provide interpretable explanations for their recommendations. Our FBP-Transformer addresses these gaps by integrating biometric features and providing interpretable, context-aware retrieval results.
+
+\section{Multimodal Fusion Approaches}
+The integration of multiple modalities is central to modern fashion recommendation. Early fusion strategies relied on simple concatenation of visual and textual features, as seen in FashionBERT-v2~\cite{fashionbert}, FashionVLP~\cite{fashionvlp}, and StyleRecom~\cite{stylerecom}. These models typically concatenate embeddings from different modalities before feeding them into a compatibility or retrieval network, which can limit the model's ability to capture complex inter-modal relationships.
+
+\subsection{Hierarchical and Attention-Based Fusion}
+To address the limitations of simple concatenation, more recent works have explored hierarchical and attention-based fusion mechanisms. StyleFusion~\cite{stylefusion}, MultiModal-Fashion~\cite{multimodalfashion}, and PersonalFashion~\cite{personalfashion} employ hierarchical attention to progressively integrate information from different modalities, allowing the model to focus on the most relevant features at each stage. These approaches have demonstrated improved performance in both compatibility prediction and complementary item retrieval by enabling more flexible and context-aware fusion.
+
+\subsection{Gated Fusion}
+Gated fusion mechanisms, such as the one proposed in our FBP-Transformer, introduce learnable gates that adaptively control the contribution of each modality to the final representation. This approach allows the model to dynamically weigh the importance of visual, textual, and biometric features based on the context of the recommendation task. To our knowledge, gated fusion has not been widely adopted in prior fashion AI literature, making our approach a novel contribution to the field.
+
+\subsection{Transformer-Based Fusion}
+Transformer-based fusion, as seen in OutfitTransformer~\cite{outfittransformer} and FashionGPT~\cite{fashiongpt}, leverages self-attention mechanisms to model complex dependencies between modalities. These models can capture higher-order interactions and have shown strong performance in both compatibility and retrieval tasks. However, most transformer-based approaches in fashion AI do not incorporate user-specific or biometric data, and few employ cross-attention between all modalities.
+
+\section{Cross-Attention in Fashion Recommendation}
+Cross-attention mechanisms enable models to explicitly learn the relationships between different modalities, allowing for richer and more interpretable representations. OutfitTransformer~\cite{outfittransformer}, FashionGPT~\cite{fashiongpt}, and MultiModal-Fashion~\cite{multimodalfashion} are among the few works that employ cross-attention to model feature correlations in fashion recommendation systems. These models demonstrate that cross-attention can improve both compatibility prediction and complementary item retrieval by allowing each feature to interact with and inform the others. Our FBP-Transformer extends this paradigm by applying cross-attention not only to visual and textual features but also to biometric data, enabling a more holistic and personalized recommendation process.
+
+\section{Feature Correlation and Interpretability}
+Understanding the correlation between features is essential for building interpretable and trustworthy fashion recommendation systems. FashionVibes~\cite{fashionvibes} and StyleFusion~\cite{stylefusion} provide mechanisms for visualizing attention weights and feature importance, helping users understand why certain items are recommended. While these approaches improve transparency, they often do not provide fine-grained explanations for how different modalities interact. Our FBP-Transformer addresses this gap by offering explicit feature importance visualization and traceable decision-making processes, particularly in the context of multi-modal and biometric fusion.
+
+\section{Dataset Characterization and Preprocessing}
+Our experiments are conducted on an augmented version of the DeepFashion dataset, which includes both images and text descriptions. We preprocess the data to ensure high-quality, relevant samples for multi-modal analysis. Specifically, we:
+\begin{itemize}
+    \item Filter for images containing only frontal views of people, ensuring the full body is visible.
+    \item Retain only those samples with corresponding, non-empty outfit descriptions from the DeepFashion text description CSV.
+    \item Augment the dataset by pairing each image with its cleaned, structured textual description, and discard images that do not meet the above criteria.
+\end{itemize}
+This results in a curated dataset of full-body, frontal images with rich outfit annotations, providing a robust foundation for multi-modal feature extraction and personalized recommendation.
+
+\section{Benchmark Datasets for Outfit Recommendation}
+
+
+In outfit recommendation systems, the most important datasets are those that provide large-scale, richly annotated collections of fashion items, outfits, and contextual information. Datasets such as DeepFashion~\cite{deepfashion2016,outfittransformer}, Polyvore and Polyvore Outfits~\cite{polyvore,polyvoreoutfits}, FashionGen~\cite{fashiongen}, and Chictopia10k~\cite{chictopia10k} are considered state-of-the-art benchmarks in the field. DeepFashion is especially notable for its diversity, scale, and comprehensive labeling, offering over 800,000 images with detailed attribute, category, and outfit composition annotations, making it ideal for both compatibility prediction and complementary item retrieval. Importantly, peer-reviewed work such as "DeepFashion: Powering Robust Clothes Recognition and Retrieval with Rich Annotations"~\cite{deepfashion2016} highlights that DeepFashion's person-centric images and landmark annotations make it well-suited for extracting biometric and body features from images. Polyvore and Polyvore Outfits datasets provide curated fashion outfits and item-level annotations, supporting research in compatibility modeling and set-based recommendation. FashionGen offers high-resolution images and detailed textual descriptions, enabling multi-modal and generative modeling for fashion tasks. Chictopia10k focuses on real-world street fashion and provides annotated images for fine-grained clothing parsing and style analysis.
+
+For personalized outfit recommendation, datasets that contain images of models wearing clothing or provide descriptions about the type of people who can wear these items are particularly valuable. Among the SOTA datasets, DeepFashion and Chictopia10k are best suited for personalization, as they include images of people in full outfits, allowing for the extraction of biometric and contextual features relevant to individual users. In contrast, Polyvore and FashionGen primarily focus on item-level or set-level representations without explicit modeling of the wearer, making them less suitable for deep personalization tasks.
+
+\section{Summary and Position}
+In summary, the literature reveals a landscape where personalization, comprehensive compatibility and retrieval, advanced fusion, and cross-attention are either missing or only partially addressed. Our FBP-Transformer is the first to systematically integrate all these pillars, establishing a new benchmark for personalized, interpretable, and effective fashion recommendation.
+
+% Table reference
+% \begin{table}[t]
+% \centering
+% \includegraphics[width=\linewidth]{results/figures/literature_review_comparison.png}
+% \caption{Comparison of recent fashion recommendation models and their support for key characteristics.}
+% \label{tab:litreview}
+% \end{table}

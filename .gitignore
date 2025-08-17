@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+.env/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary Files
+*.tmp
+*.temp
+
+# IDE Specific
+.vscode/
+.idea/
+*.swp
+
+# Data
+*.csv
+*.json
+*.h5
+*.pkl
+*.db
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.dvi
+*.lof
+*.lot
+*.bit
+*.idx
+*.glo
+*.bbl
+*.ilg
+*.ind
+*.maf
+*.mtc*
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.pdfsync
+*.synctex
+*.synctex(busy)
+*.synctex.gz(busy)
+*.pdf
+
+# Diagrams
+*.puml
+*.png
+*.svg
+
+# Results
+results/
+*.png
+*.jpg
+*.jpeg
+
+# Miscellaneous
+*.bak
+*.old
+*.orig
+*.rej
+*.swo
+*.swp
+*.tmp
+*.temp
+*.diff
+*.patch

@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\caption{Detailed Feature Analysis of Fashion Recommendation Models}
+\label{tab:feature_comparison}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Feature} & \textbf{FBP-} & \textbf{Outfit} & \textbf{CSA-} & \textbf{SCE-} & \textbf{Type-} \\
+\textbf{Type} & \textbf{Transformer} & \textbf{Transformer} & \textbf{Net} & \textbf{Net} & \textbf{Aware} \\
+\midrule
+\textbf{Visual Features} \\
+\quad Image Encoding & CLIP & ResNet & ResNet & ResNet & AlexNet \\
+\quad Item Recognition & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\quad Visual Attention & \checkmark & \checkmark & \checkmark & $\times$ & $\times$ \\
+\midrule
+\textbf{Textual Features} \\
+\quad Description Embedding & BERT & Word2Vec & GloVe & GloVe & $\times$ \\
+\quad Category Encoding & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\quad Attribute Awareness & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ \\
+\midrule
+\textbf{Biometric Features} \\
+\quad Body Shape & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+\quad Facial Features & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+\quad User Personalization & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+\midrule
+\textbf{Architecture Characteristics} \\
+\quad Transformer-based & \checkmark & \checkmark & $\times$ & $\times$ & $\times$ \\
+\quad Self-Attention & \checkmark & \checkmark & \checkmark & $\times$ & $\times$ \\
+\quad Cross-Attention & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+\quad Pairwise Compatibility & $\times$ & $\times$ & \checkmark & \checkmark & \checkmark \\
+\quad Multi-modal Fusion & Adaptive & Concat. & Concat. & Concat. & N/A \\
+\midrule
+\textbf{Training Requirements} \\
+\quad Parameters (M) & 25.5 & 23.0 & 18.4 & 16.7 & 8.2 \\
+\quad Computational Cost & High & Medium & Medium & Medium & Low \\
+\quad Data Requirements & High & Medium & Medium & Medium & Low \\
+\bottomrule
+\end{tabular}
+\end{table}

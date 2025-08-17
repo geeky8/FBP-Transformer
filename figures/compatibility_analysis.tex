@@ -1,0 +1,37 @@
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/compatibility_baseline.pdf}
+        \caption{Baseline Model (Visual + Text Features)}
+        \label{fig:compatibility_baseline}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/compatibility_biometric.pdf}
+        \caption{Enhanced Model (+ Biometric Features)}
+        \label{fig:compatibility_biometric}
+    \end{subfigure}
+    \caption{Comparison of model architectures for outfit compatibility prediction. (a) Baseline approach using only visual and textual features, (b) Enhanced approach incorporating body and face features for personalization.}
+    \label{fig:compatibility_architecture}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/roc_curves.pdf}
+        \caption{ROC Curves}
+        \label{fig:roc_curves}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/auc_comparison.pdf}
+        \caption{AUC Score Comparison}
+        \label{fig:auc_comparison}
+    \end{subfigure}
+    \caption{Performance comparison between baseline and biometric-enhanced models. (a) ROC curves showing true positive vs false positive rates, (b) AUC scores with confidence intervals from bootstrap analysis.}
+    \label{fig:compatibility_performance}
+\end{figure}

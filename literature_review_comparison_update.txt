@@ -1,0 +1,26 @@
+# Updated Literature Review Table (for visualization)
+# Columns: Personalization | Compatibility Prediction | Complementary Retrieval | Fusion (Concat/Hier/Gate/Trans) | Cross-Attention
+# 2 = Full, 1 = Partial, 0 = None
+#
+# Legend for Fusion:
+#   C = Concatenation
+#   H = Hierarchical/Adaptive
+#   G = Gating
+#   T = Transformer-based
+
+# Paper, Personalization, Compatibility, Retrieval, Fusion, Cross-Attention
+Our Work (FBP-Transformer, 2025), 2, 2, 2, G/T, 2
+PersonalFashion (2024), 2, 1, 1, H, 0
+StyleFusion (2024), 0, 2, 1, H, 1
+FashionVibes (2023), 0, 2, 1, C, 1
+OutfitTransformer (2023), 0, 2, 1, T, 2
+FashionGPT (2023), 0, 1, 0, T, 2
+MultiModal-Fashion (2023), 0, 2, 1, H, 1
+PersonalStyle (2023), 2, 1, 0, H, 0
+BipartiteGCN (2022), 0, 2, 1, C, 0
+StyleGAN-CLIP (2022), 0, 1, 0, C, 0
+FashionBERT-v2 (2022), 0, 2, 1, C, 1
+OutfitGNN (2022), 0, 2, 1, H, 1
+PersonalFit (2021), 1, 1, 0, C, 0
+FashionVLP (2021), 0, 2, 1, C, 1
+StyleRecom (2021), 0, 1, 0, C, 0

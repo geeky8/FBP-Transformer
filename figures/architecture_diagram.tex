@@ -1,0 +1,127 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    scale=0.85, 
+    transform shape,
+    font=\sffamily,
+    % Define styles for layers
+    layer/.style={
+        rectangle, 
+        draw=black, 
+        thick, 
+        fill=gray!10, 
+        text width=16cm, 
+        minimum height=1.2cm, 
+        align=center,
+        rounded corners=3pt,
+    },
+    % Define styles for modules
+    module/.style={
+        rectangle, 
+        draw=black, 
+        thick, 
+        fill=gray!5, 
+        text width=3cm, 
+        minimum height=1cm, 
+        align=center,
+        rounded corners=2pt,
+        drop shadow
+    },
+    % Define styles for feature modules
+    feature/.style={
+        rectangle, 
+        draw=black, 
+        thick, 
+        text width=2.4cm, 
+        minimum height=0.8cm, 
+        align=center,
+        rounded corners=2pt,
+    },
+    % Define style for arrows
+    arrow/.style={
+        thick,
+        ->,
+        >=stealth
+    },
+    % Define styles for specific module types
+    input/.style={fill=blue!15, module},
+    process/.style={fill=green!15, module},
+    fusion/.style={fill=orange!15, module},
+    output/.style={fill=red!15, module},
+    feature-face/.style={fill=purple!15, feature},
+    feature-body/.style={fill=cyan!15, feature},
+    feature-product/.style={fill=yellow!15, feature}
+]
+
+% Define layer positions
+\node[layer] (input_layer) at (0,6) {Input Layer};
+\node[layer] (feature_layer) at (0,4) {Feature Extraction Layer};
+\node[layer] (fusion_layer) at (0,2) {Feature Fusion Layer};
+\node[layer] (output_layer) at (0,0) {Output Layer};
+
+% Input Layer Components
+\node[input] (face_input) at (-6,6) {Face Input};
+\node[input] (body_input) at (0,6) {Body Input};
+\node[input] (product_input) at (6,6) {Product Input};
+
+% Feature Extraction Layer Components
+\node[process] (face_feature) at (-6,4) {Face Feature Extractor};
+\node[process] (body_feature) at (0,4) {Body Feature Extractor};
+\node[process] (product_feature) at (6,4) {Product Feature Extractor};
+
+% Feature Representation
+\node[feature-face] (face_embedding) at (-6,3) {Face Embeddings};
+\node[feature-body] (body_embedding) at (0,3) {Body Embeddings};
+\node[feature-product] (product_embedding) at (6,3) {Product Embeddings};
+
+% Fusion Layer Components
+\node[fusion] (transformer_fusion) at (0,2) {Transformer Fusion Module};
+
+% Output Layer Components
+\node[output] (compatibility) at (-3.5,0) {Compatibility Prediction};
+\node[output] (retrieval) at (3.5,0) {Complementary Item Retrieval};
+
+% Evaluation Components (connecting to methodlogy)
+\node[process] (eval) at (0,-1.5) {Evaluation Phase};
+
+% Connect the components with arrows
+% Input to Feature Extraction
+\draw[arrow] (face_input) -- (face_feature);
+\draw[arrow] (body_input) -- (body_feature);
+\draw[arrow] (product_input) -- (product_feature);
+
+% Feature Extraction to Embeddings
+\draw[arrow] (face_feature) -- (face_embedding);
+\draw[arrow] (body_feature) -- (body_embedding);
+\draw[arrow] (product_feature) -- (product_embedding);
+
+% Embeddings to Fusion
+\draw[arrow] (face_embedding) -- (transformer_fusion);
+\draw[arrow] (body_embedding) -- (transformer_fusion);
+\draw[arrow] (product_embedding) -- (transformer_fusion);
+
+% Fusion to Output
+\draw[arrow] (transformer_fusion) -- (compatibility);
+\draw[arrow] (transformer_fusion) -- (retrieval);
+
+% Output to Evaluation
+\draw[arrow] (compatibility) -- ++(0,-0.75) -| (eval);
+\draw[arrow] (retrieval) -- ++(0,-0.75) -| (eval);
+
+% Add layer descriptions
+\node[anchor=east, text width=3cm, align=right] at (-8.5,6) {\textbf{Data Sources}};
+\node[anchor=east, text width=3cm, align=right] at (-8.5,4) {\textbf{Feature Processing}};
+\node[anchor=east, text width=3cm, align=right] at (-8.5,2) {\textbf{Multimodal Integration}};
+\node[anchor=east, text width=3cm, align=right] at (-8.5,0) {\textbf{Task-Specific Outputs}};
+\node[anchor=east, text width=3cm, align=right] at (-8.5,-1.5) {\textbf{Performance Analysis}};
+
+% Add cross-attention connections in fusion module
+\node[draw=none, fill=none] at (0,1.3) {\small Cross-Modal Attention Mechanisms};
+
+% Add subtitle
+\node[anchor=south, font=\large\bfseries] at (0,7.5) {FBP-Transformer: Layered Architecture for Biometric-Enhanced Fashion Recommendation};
+
+\end{tikzpicture}
+\caption{Layered architectural diagram of the FBP-Transformer system. The architecture follows a tiered approach from input data sources through feature extraction, multimodal fusion via transformer mechanisms, to task-specific outputs and evaluation. The system integrates face, body, and product features using cross-modal attention to generate personalized fashion recommendations.}
+\label{fig:architecture}
+\end{figure}
